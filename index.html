@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>AI-Based Smart Healthcare Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#eef2f8;color:#2b2b2b;}
+header{background:linear-gradient(120deg,#3068e8,#1f52ba);color:white;padding:16px 24px;box-shadow:0 3px 10px rgba(0,0,0,.2);}
+header h2{margin:0;}
+nav{background:white;padding:12px 20px;display:flex;gap:16px;border-bottom:1px solid #dde3f0;position:sticky;top:0;z-index:5;}
+nav a{cursor:pointer;font-weight:600;color:#2d6cdf;text-decoration:none;padding:8px 14px;border-radius:20px;transition:.2s;}
+nav a:hover{background:#e9eef8;}
+.container{padding:24px;max-width:1000px;margin:auto;}
+.card{background:white;padding:20px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);margin-bottom:18px;transition:.25s;}
+.card:hover{transform:translateY(-2px);}
+input,select{padding:10px;border-radius:10px;border:1px solid #ccd3e0;width:100%;margin:8px 0 14px 0;font-size:14px;}
+button{padding:10px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:600;}
+.btn-primary{background:#2d6cdf;color:white;}
+.btn-secondary{background:#6c757d;color:white;}
+.btn-success{background:#2fab63;color:white;}
+.hidden{display:none;}
+footer{text-align:center;padding:12px;background:white;margin-top:40px;border-top:1px solid #dde3f0;}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;}
+.badge.red{background:#ffd6d6;color:#b83232;}
+.badge.green{background:#d7f5e4;color:#2f8a4e;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+h3{display:flex;align-items:center;gap:8px;}
+.fade{animation:fade .5s;}
+@keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.icon{font-size:20px;}
+.top{display:flex;justify-content:space-between;align-items:center;}
+.pill{background:#e9eef8;padding:4px 10px;border-radius:20px;font-size:12px;}
+.dark-toggle{cursor:pointer;}
+</style>
+</head>
+
+<body id="body">
+
+<header class="top">
+<h2>AI-Based Smart Healthcare Management System</h2>
+<div class="dark-toggle" onclick="toggleDark()">🌙</div>
+</header>
+
+<nav id="topnav" class="hidden">
+<a onclick="show('doctor')">Doctor Dashboard</a>
+<a onclick="show('patient')">Patient Profile</a>
+<a onclick="show('appoint')">Appointments</a>
+<a onclick="show('admin')">Admin Dashboard</a>
+<a onclick="logout()">Logout</a>
+</nav>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login" class="fade">
+<div class="card">
+<h3>🔐 Login</h3>
+<label>Username</label>
+<input placeholder="Enter username">
+<label>Password</label>
+<input type="password" placeholder="Enter password">
+<p><b>Select a role to simulate login:</b></p>
+<div style="display:flex; gap:10px; flex-wrap:wrap;">
+<button class="btn-primary" onclick="login('doctor')">Login as Doctor</button>
+<button class="btn-secondary" onclick="login('admin')">Login as Admin</button>
+<button class="btn-secondary" onclick="login('patient')">Login as Patient</button>
+</div>
+</div>
+</div>
+
+<!-- DOCTOR DASHBOARD -->
+<div id="doctor" class="hidden fade">
+<div class="card">
+<div class="top">
+<h3>👨‍⚕️ Doctor Dashboard</h3>
+<span class="pill">AI Assisted</span>
+</div>
+<div class="grid">
+<div class="card">
+<h4>🧍 Patient List</h4>
+<ul>
+<li>Patient A <span class='badge red'>High Priority</span></li>
+<li>Patient B <span class='badge green'>Stable</span></li>
+<li>Patient C</li>
+</ul>
+</div>
+<div class="card">
+<h4>🤖 AI Diagnosis Suggestions</h4>
+<p>⚠ Possible heart complications detected for Patient A – Recommend ECG.</p>
+</div>
+<div class="card">
+<h4>🔔 Alerts & Notifications</h4>
+<p>No critical alerts at the moment.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PATIENT PROFILE -->
+<div id="patient" class="hidden fade">
+<div class="card">
+<h3>🧑‍⚕️ Patient Profile</h3>
+<div class="grid">
+<div class="card">
+<h4>📄 Patient Information</h4>
+<p>Name: Patient A<br>Age: 45<br>Status: Under Observation</p>
+</div>
+<div class="card">
+<h4>📚 Medical History</h4>
+<p>Diabetes, Hypertension</p>
+</div>
+<div class="card">
+<h4>🧪 Test Results & Prescriptions</h4>
+<p>Blood glucose remains high. Medication dosage adjusted.</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- APPOINTMENTS -->
+<div id="appoint" class="hidden fade">
+<div class="card">
+<h3>📅 Appointment Management</h3>
+<div class="grid">
+<div class="card">
+<h4>🗓 Calendar View</h4>
+<p>Mon – Booked<br>Tue – Available<br>Wed – Available</p>
+</div>
+<div class="card">
+<h4>⏰ Available Time Slots</h4>
+<select>
+<option>10:00 AM</option>
+<option>11:30 AM</option>
+<option>2:00 PM</option>
+</select>
+<button class="btn-success" onclick="alert('Appointment Confirmed')">Confirm Appointment</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="hidden fade">
+<div class="card">
+<h3>🏥 Admin Dashboard</h3>
+<div class="grid">
+<div class="card">
+<h4>📊 Patient Statistics</h4>
+<p>Active Patients: 120</p>
+</div>
+<div class="card">
+<h4>👥 Staff Workload</h4>
+<p>Doctors Active: 18</p>
+</div>
+<div class="card">
+<h4>📈 Reports & Analytics</h4>
+<p>System usage is stable with daily growth.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<footer>AI Healthcare Prototype — Single Page Web Application</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('#doctor,#patient,#appoint,#admin').forEach(e=>e.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function login(role){
+document.getElementById('login').classList.add('hidden');
+document.getElementById('topnav').classList.remove('hidden');
+show(role);
+}
+function logout(){
+document.getElementById('topnav').classList.add('hidden');
+document.getElementById('login').classList.remove('hidden');
+document.querySelectorAll('#doctor,#patient,#appoint,#admin').forEach(e=>e.classList.add('hidden'));
+}
+function toggleDark(){
+let b=document.getElementById('body');
+if(b.style.background=='#0f172a'){
+b.style.background='#eef2f8';b.style.color='#2b2b2b';
+} else {
+b.style.background='#0f172a';b.style.color='white';
+}
+}
+</script>
+
+</body>
+</html>
